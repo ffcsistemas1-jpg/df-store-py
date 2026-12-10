@@ -15,7 +15,13 @@ export default async function ProductosAdmin(){
   if(!isAdmin) return <section><h1>Acceso denegado</h1></section>;
   const {data:products,error}=await s.from("products").select("id,name,price,cost,stock,category,description,image_url,video_url,active,created_at,updated_at,product_media(id,media_type,url,storage_path,mime_type,original_name,size_bytes,sort_order,is_primary)").order("created_at",{ascending:false});
   return <section>
-    <div className="title"><div><small>DF STORE PY</small><h1>Productos e inventario</h1></div><Link className="btn secondary" href="/admin">← Administrador</Link></div>
-    {error ? <div className="panel"><b>No se pudieron cargar los productos.</b><p>{error.message}</p></div> : <ProductManager initialProducts={(products||[]) as any}/>} 
+    <div className="title">
+      <div><small>DF STORE PY</small><h1>Productos e inventario</h1></div>
+      <div className="actions">
+        <Link className="btn" href="/admin/productos/nuevo">+ Agregar producto</Link>
+        <Link className="btn secondary" href="/admin">← Administrador</Link>
+      </div>
+    </div>
+    {error ? <div className="panel"><b>No se pudieron cargar los productos.</b><p>{error.message}</p></div> : <ProductManager initialProducts={(products||[]) as any}/>}
   </section>;
 }
